@@ -9,18 +9,32 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import static com.sun.beans.introspect.PropertyInfo.Name.description;
+
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/library")
 public class AuthorController {
+
     private final AuthorService authorService;
 
-    @GetMapping("/authors")
+    @Operation(summary = "Get All Authors", description = "Returns all authora from database")
+
+
+
+    @GetMapping("/authors
     public String authors(Model model) {
         model.addAttribute("authors", authorService.getAll());
         return "authors";
     }
 
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Book created!"),
+            @ApiResponse(responseCode = "400", description = "Inavlid request data!"),
+            @ApiResponse(responseCode = "401", description = "Authentification requireq!"),
+            @ApiResponse(responseCode = "403", description = "Authorization required!"),
+
+    })
     @GetMapping("/authors/add")
     public String addAuthorPage(Model model) {
         model.addAttribute("authorRequest", new AuthorRequest());
