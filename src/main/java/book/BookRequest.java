@@ -15,7 +15,7 @@ public class BookRequest {
     @NotBlank(message = "Book title is Required")
     @Size(min = 2, max = 200)
     private String title;
-
+    @Schema(description = "Book title", example = "Harry Potter")
     @NotBlank(message = "Book genre is Required")
     @Size(min = 2, max = 200)
     private String genre;
