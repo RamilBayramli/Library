@@ -2,6 +2,9 @@ package controler;
 
 import Service.AuthorService;
 import auth.AuthResponse;
+import auth.LoginRequest;
+import auth.LoginResponse;
+import auth.RefreshTokenRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -39,8 +42,20 @@ public class AuthController {
                 .body(response);
     }
 
-     @PostMapping("/login")
-    public AuthResponse login(){
+    @ResponseStatus(HttpStatus.OK)
+    @PostMapping("/login")
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
+    }
 
-     }
+    @Operation(summary = "Refresh token")
+    @PostMapping("/refresh")
+    public LoginResponse refresh(@Valid @RequestBody RefreshTokenRequest request) {
+        return authService.refresh(request);
+    }
+
+    @PostMapping("/logout")
+    public void logout(@Valid @RequestBody RefreshTokenRequest request) {
+        authService.logout(request);
+    }
 }
