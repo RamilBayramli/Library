@@ -1,28 +1,42 @@
 package Service;
 
 import Entity.User;
+import Reposittory.UserRepository;
 import auth.RegisterRequest;
 import enums.Role;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+import userDto.UserResponse;
 
 @Service
 @RequiredArgsConstructor
 public class UserService {
 
-    private final userRepository userRepository;
+    public UserResponse getCurrentUser(String username) {
+        User user = findCurrentUser(username);
+        return toResponse(user);
+    }
 
-    public void register(PasswordEncoder passwordEncoder, RegisterRequest request) {
-        String hashPass = passwordEncoder.encode(request.getPassword());
+    private final UserRepository userRepository;
 
-        User user = new User();
+    private User findCurrentUser(String username) {
 
-        user.setUsername(request.getUsername());
-        user.setEmail(request.getEmail());
-        user.setPassword(hashPass);
-        user.setRole(Role.USER);
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "User not found"
+                ));
+    }
 
-        userRepository.save(user);
+    private UserResponse toResponse(User user) {
+        return new UserResponse(
+                user.getId(),
+                user.getUsername(),
+                user.getEmail(),
+                user.getRole().name()
+        );
     }
 }
