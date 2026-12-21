@@ -8,4 +8,4 @@ public record RefreshTokenRequest {
     @NotBlank
     @Size(max = 128)
     String refreshToken;
-}{}
+}

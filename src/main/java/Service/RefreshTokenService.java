@@ -2,7 +2,6 @@ package Service;
 
 import Entity.RefreshToken;
 import Entity.User;
-import Repossitory.RefreshTokenRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;

@@ -2,7 +2,7 @@ package Service;
 
 import Entity.Author;
 import Reposittory.AuthorRepository;
-import book.BookRequeast;
+import Reposittory.BookRepository;
 import book.BookRequest;
 import book.BookResponse;
 import org.springframework.data.crossstore.ChangeSetPersister;
@@ -46,7 +46,7 @@ public class BookService {
 
     }
 
-    public Book update(Long id, @org.jetbrains.annotations.UnknownNullability BookRequest newBook) {
+    public Book update(Long id, BookRequest newBook) {
         Book book = bookRepository.findById(id)
                 orElseThrow(() -> new ChangeSetPersister.NotFoundException("Book is not found " + id));
 
